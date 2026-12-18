@@ -72,8 +72,7 @@ void GPIO_Initialize ( void )
     ANSELACLR = 0x603U; /* Digital Mode Enable */
 
     /* Change Notice Enable */
-    CNCONASET = _CNCONA_ON_MASK;
-    PORTA;
+    CNCONASET = _CNCONA_EDGEDETECT_MASK | _CNCONA_ON_MASK;
     IEC3SET = _IEC3_CNAIE_MASK;
     /* PORTB Initialization */
     LATB = 0x904U; /* Initial Latch Value */
@@ -81,8 +80,7 @@ void GPIO_Initialize ( void )
     ANSELBCLR = 0xfffcU; /* Digital Mode Enable */
 
     /* Change Notice Enable */
-    CNCONBSET = _CNCONB_ON_MASK;
-    PORTB;
+    CNCONBSET = _CNCONB_EDGEDETECT_MASK | _CNCONB_ON_MASK;
     IEC3SET = _IEC3_CNBIE_MASK;
     /* PORTC Initialization */
     ODCCSET = 0x600cU; /* Open Drain Enable */
@@ -96,8 +94,7 @@ void GPIO_Initialize ( void )
     CNPDDSET = 0x4U; /* Pull-Down Enable */
 
     /* Change Notice Enable */
-    CNCONDSET = _CNCOND_ON_MASK;
-    PORTD;
+    CNCONDSET = _CNCOND_EDGEDETECT_MASK | _CNCOND_ON_MASK;
     IEC3SET = _IEC3_CNDIE_MASK;
     /* PORTE Initialization */
     LATE = 0x300U; /* Initial Latch Value */
@@ -110,8 +107,7 @@ void GPIO_Initialize ( void )
     ANSELFCLR = 0x3000U; /* Digital Mode Enable */
 
     /* Change Notice Enable */
-    CNCONFSET = _CNCONF_ON_MASK;
-    PORTF;
+    CNCONFSET = _CNCONF_EDGEDETECT_MASK | _CNCONF_ON_MASK;
     IEC3SET = _IEC3_CNFIE_MASK;
     /* PORTG Initialization */
     ODCGSET = 0x180U; /* Open Drain Enable */
@@ -124,8 +120,7 @@ void GPIO_Initialize ( void )
     ANSELHCLR = 0x73U; /* Digital Mode Enable */
 
     /* Change Notice Enable */
-    CNCONHSET = _CNCONH_ON_MASK;
-    PORTH;
+    CNCONHSET = _CNCONH_EDGEDETECT_MASK | _CNCONH_ON_MASK;
     IEC3SET = _IEC3_CNHIE_MASK;
     /* PORTJ Initialization */
     LATJ = 0x8000U; /* Initial Latch Value */
@@ -133,8 +128,7 @@ void GPIO_Initialize ( void )
     ANSELJCLR = 0x800U; /* Digital Mode Enable */
 
     /* Change Notice Enable */
-    CNCONJSET = _CNCONJ_ON_MASK;
-    PORTJ;
+    CNCONJSET = _CNCONJ_EDGEDETECT_MASK | _CNCONJ_ON_MASK;
     IEC3SET = _IEC3_CNJIE_MASK;
     /* PORTK Initialization */
     LATK = 0x7fU; /* Initial Latch Value */
@@ -513,7 +507,6 @@ bool GPIO_PinInterruptCallbackRegister(
   Remarks:
     It is an internal function called from ISR, user should not call it directly.
 */
-    
 void __attribute__((used)) CHANGE_NOTICE_A_InterruptHandler(void)
 {
     uint8_t i;
@@ -521,10 +514,9 @@ void __attribute__((used)) CHANGE_NOTICE_A_InterruptHandler(void)
     GPIO_PIN pin;
     uintptr_t context;
 
-    status  = CNSTATA;
-    status &= CNENA;
+    status  = CNFA;
+    CNFACLR = status; // fix race in Harmony by only clearing the bits read
 
-    PORTA;
     IFS3CLR = _IFS3_CNAIF_MASK;
 
     /* Check pending events and call callback if registered */
@@ -551,7 +543,6 @@ void __attribute__((used)) CHANGE_NOTICE_A_InterruptHandler(void)
   Remarks:
     It is an internal function called from ISR, user should not call it directly.
 */
-    
 void __attribute__((used)) CHANGE_NOTICE_B_InterruptHandler(void)
 {
     uint8_t i;
@@ -559,10 +550,9 @@ void __attribute__((used)) CHANGE_NOTICE_B_InterruptHandler(void)
     GPIO_PIN pin;
     uintptr_t context;
 
-    status  = CNSTATB;
-    status &= CNENB;
+    status  = CNFB;
+    CNFBCLR = status; // fix race in Harmony by only clearing the bits read
 
-    PORTB;
     IFS3CLR = _IFS3_CNBIF_MASK;
 
     /* Check pending events and call callback if registered */
@@ -589,7 +579,6 @@ void __attribute__((used)) CHANGE_NOTICE_B_InterruptHandler(void)
   Remarks:
     It is an internal function called from ISR, user should not call it directly.
 */
-    
 void __attribute__((used)) CHANGE_NOTICE_D_InterruptHandler(void)
 {
     uint8_t i;
@@ -597,10 +586,9 @@ void __attribute__((used)) CHANGE_NOTICE_D_InterruptHandler(void)
     GPIO_PIN pin;
     uintptr_t context;
 
-    status  = CNSTATD;
-    status &= CNEND;
+    status  = CNFD;
+    CNFDCLR = status; // fix race in Harmony by only clearing the bits read
 
-    PORTD;
     IFS3CLR = _IFS3_CNDIF_MASK;
 
     /* Check pending events and call callback if registered */
@@ -627,7 +615,6 @@ void __attribute__((used)) CHANGE_NOTICE_D_InterruptHandler(void)
   Remarks:
     It is an internal function called from ISR, user should not call it directly.
 */
-    
 void __attribute__((used)) CHANGE_NOTICE_F_InterruptHandler(void)
 {
     uint8_t i;
@@ -635,10 +622,9 @@ void __attribute__((used)) CHANGE_NOTICE_F_InterruptHandler(void)
     GPIO_PIN pin;
     uintptr_t context;
 
-    status  = CNSTATF;
-    status &= CNENF;
+    status  = CNFF;
+    CNFFCLR = status; // fix race in Harmony by only clearing the bits read
 
-    PORTF;
     IFS3CLR = _IFS3_CNFIF_MASK;
 
     /* Check pending events and call callback if registered */
@@ -665,7 +651,6 @@ void __attribute__((used)) CHANGE_NOTICE_F_InterruptHandler(void)
   Remarks:
     It is an internal function called from ISR, user should not call it directly.
 */
-    
 void __attribute__((used)) CHANGE_NOTICE_H_InterruptHandler(void)
 {
     uint8_t i;
@@ -673,10 +658,9 @@ void __attribute__((used)) CHANGE_NOTICE_H_InterruptHandler(void)
     GPIO_PIN pin;
     uintptr_t context;
 
-    status  = CNSTATH;
-    status &= CNENH;
+    status  = CNFH;
+    CNFHCLR = status; // fix race in Harmony by only clearing the bits read
 
-    PORTH;
     IFS3CLR = _IFS3_CNHIF_MASK;
 
     /* Check pending events and call callback if registered */
@@ -703,7 +687,6 @@ void __attribute__((used)) CHANGE_NOTICE_H_InterruptHandler(void)
   Remarks:
     It is an internal function called from ISR, user should not call it directly.
 */
-    
 void __attribute__((used)) CHANGE_NOTICE_J_InterruptHandler(void)
 {
     uint8_t i;
@@ -711,10 +694,9 @@ void __attribute__((used)) CHANGE_NOTICE_J_InterruptHandler(void)
     GPIO_PIN pin;
     uintptr_t context;
 
-    status  = CNSTATJ;
-    status &= CNENJ;
+    status  = CNFJ;
+    CNFJCLR = status; // fix race in Harmony by only clearing the bits read
 
-    PORTJ;
     IFS3CLR = _IFS3_CNJIF_MASK;
 
     /* Check pending events and call callback if registered */

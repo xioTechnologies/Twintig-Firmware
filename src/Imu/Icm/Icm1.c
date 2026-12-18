@@ -150,7 +150,7 @@ void Icm1Initialise(const IcmSettings * const settings) {
 
     // Configure interrupt
     GPIO_PinInterruptCallbackRegister(ICM1_INT_PIN, ExternalInterrupt, 0);
-    GPIO_PinIntEnable(ICM1_INT_PIN, GPIO_INTERRUPT_ON_BOTH_EDGES); // only both edges supported
+    GPIO_PinIntEnable(ICM1_INT_PIN, GPIO_INTERRUPT_ON_RISING_EDGE);
 }
 
 /**
@@ -260,9 +260,6 @@ static void WriteIndirectRegister(const uint16_t address, const uint8_t value) {
  * @param context Context.
  */
 static void ExternalInterrupt(GPIO_PIN pin, uintptr_t context) {
-    if (GPIO_PinRead(pin) == false) { // ignore falling edges
-        return;
-    }
     if (ICM1_SPI_BUS.transferInProgress(spiBusClient)) {
         return;
     }

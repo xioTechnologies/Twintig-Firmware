@@ -7598,6 +7598,72 @@ data:
           type: User
         type: Values
       type: String
+    SYS_PORT_A_CN_STYLE:
+      attributes:
+        id: SYS_PORT_A_CN_STYLE
+        label: Use Edge Type Interrupt On PORT A
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
+    SYS_PORT_B_CN_STYLE:
+      attributes:
+        id: SYS_PORT_B_CN_STYLE
+        label: Use Edge Type Interrupt On PORT B
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
+    SYS_PORT_D_CN_STYLE:
+      attributes:
+        id: SYS_PORT_D_CN_STYLE
+        label: Use Edge Type Interrupt On PORT D
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
+    SYS_PORT_F_CN_STYLE:
+      attributes:
+        id: SYS_PORT_F_CN_STYLE
+        label: Use Edge Type Interrupt On PORT F
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
+    SYS_PORT_H_CN_STYLE:
+      attributes:
+        id: SYS_PORT_H_CN_STYLE
+        label: Use Edge Type Interrupt On PORT H
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
+    SYS_PORT_J_CN_STYLE:
+      attributes:
+        id: SYS_PORT_J_CN_STYLE
+        label: Use Edge Type Interrupt On PORT J
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
   userData:
     children:
     - attributes:
