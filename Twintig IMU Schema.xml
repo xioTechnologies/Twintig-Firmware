@@ -82,15 +82,16 @@
             </Setting>
             <Setting key="bias_correction" name="Bias Correction" type="bool" dependsOnKey="imu_enabled" dependsOnValues="true"/>
             <Group name="AHRS" dependsOnKey="imu_enabled" dependsOnValues="true">
-                <Setting key="ahrs_update_rate_divisor" name="Update Rate Divisor" type="number"/>
-                <Setting key="axes_convention" name="Axes Convention" type="enum">
+                <Setting key="ahrs_enabled" name="Enabled" type="bool"/>
+                <Setting key="ahrs_update_rate_divisor" name="Update Rate Divisor" type="number" dependsOnKey="ahrs_enabled" dependsOnValues="true"/>
+                <Setting key="axes_convention" name="Axes Convention" type="enum" dependsOnKey="ahrs_enabled" dependsOnValues="true">
                     <Enum name="North, West, Up (NWU)" value="0"/>
                     <Enum name="East, North, Up (ENU)" value="1"/>
                     <Enum name="North, East, Down (NED)" value="2"/>
                 </Setting>
-                <Setting key="ahrs_gain" name="Gain" type="number"/>
-                <Setting key="overrange_recovery" name="Overrange Recovery" type="bool"/>
-                <Setting key="acceleration_rejection" name="Acceleration Rejection" type="bool"/>
+                <Setting key="ahrs_gain" name="Gain" type="number" dependsOnKey="ahrs_enabled" dependsOnValues="true"/>
+                <Setting key="overrange_recovery" name="Overrange Recovery" type="bool" dependsOnKey="ahrs_enabled" dependsOnValues="true"/>
+                <Setting key="acceleration_rejection" name="Acceleration Rejection" type="bool" dependsOnKey="ahrs_enabled" dependsOnValues="true"/>
             </Group>
         </Group>
         <Group name="Data Messages">

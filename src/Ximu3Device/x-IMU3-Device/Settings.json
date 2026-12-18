@@ -142,6 +142,11 @@
             "default": "{false}"
         },
         {
+            "name": "AHRS Enabled",
+            "declaration": "bool name",
+            "default": "{true}"
+        },
+        {
             "name": "AHRS Update Rate Divisor",
             "declaration": "uint32_t name",
             "default": "{1}"

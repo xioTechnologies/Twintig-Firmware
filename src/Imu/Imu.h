@@ -32,6 +32,7 @@ typedef struct {
     float sampleRate;
     FusionRemapAlignment axisRemap;
     bool biasCorrection;
+    bool ahrsEnabled;
     uint32_t ahrsUpdateRateDivisor;
     FusionConvention axesConvention;
     float ahrsGain;

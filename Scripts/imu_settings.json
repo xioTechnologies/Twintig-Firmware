@@ -15,7 +15,7 @@
         "commands": [
             "{\"colour\":\"#000F0F\"}",
             "{\"sample_rate\":800}",
-            "{\"ahrs_update_rate_divisor\":0}"
+            "{\"ahrs_enabled\":false}"
         ]
     },
     {

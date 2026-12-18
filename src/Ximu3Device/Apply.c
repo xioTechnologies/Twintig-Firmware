@@ -136,6 +136,7 @@ static void ApplyImu(const Context * const context) {
         || Ximu3SettingsApplyPending(context->settings, Ximu3SettingsIndexSampleRate)
         || Ximu3SettingsApplyPending(context->settings, Ximu3SettingsIndexAxisRemap)
         || Ximu3SettingsApplyPending(context->settings, Ximu3SettingsIndexBiasCorrection)
+        || Ximu3SettingsApplyPending(context->settings, Ximu3SettingsIndexAhrsEnabled)
         || Ximu3SettingsApplyPending(context->settings, Ximu3SettingsIndexAhrsUpdateRateDivisor)
         || Ximu3SettingsApplyPending(context->settings, Ximu3SettingsIndexAxesConvention)
         || Ximu3SettingsApplyPending(context->settings, Ximu3SettingsIndexAhrsGain)
@@ -156,6 +157,7 @@ static void ApplyImu(const Context * const context) {
         .sampleRate = settingsValues->sampleRate,
         .axisRemap = settingsValues->axisRemap,
         .biasCorrection = settingsValues->biasCorrection,
+        .ahrsEnabled = settingsValues->ahrsEnabled,
         .ahrsUpdateRateDivisor = settingsValues->ahrsUpdateRateDivisor,
         .axesConvention = settingsValues->axesConvention,
         .ahrsGain = settingsValues->ahrsGain,

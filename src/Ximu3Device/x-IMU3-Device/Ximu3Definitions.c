@@ -76,6 +76,9 @@ Ximu3Result Ximu3SettingsIndexFrom(Ximu3SettingsIndex * const index, const int i
         case Ximu3SettingsIndexBiasCorrection:
             *index = Ximu3SettingsIndexBiasCorrection;
             break;
+        case Ximu3SettingsIndexAhrsEnabled:
+            *index = Ximu3SettingsIndexAhrsEnabled;
+            break;
         case Ximu3SettingsIndexAhrsUpdateRateDivisor:
             *index = Ximu3SettingsIndexAhrsUpdateRateDivisor;
             break;

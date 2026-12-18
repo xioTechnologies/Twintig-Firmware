@@ -27,6 +27,7 @@ static const char* const names[] = {
     "Accelerometer Low-Pass Filter",
     "Axis Remap",
     "Bias Correction",
+    "AHRS Enabled",
     "AHRS Update Rate Divisor",
     "Axes Convention",
     "AHRS Gain",
@@ -66,6 +67,7 @@ static const char* const keys[] = {
     "accelerometer_low_pass_filter",
     "axis_remap",
     "bias_correction",
+    "ahrs_enabled",
     "ahrs_update_rate_divisor",
     "axes_convention",
     "ahrs_gain",
@@ -104,6 +106,7 @@ static const MetadataType types[] = {
     MetadataTypeIcmLowPassFilter,
     MetadataTypeIcmLowPassFilter,
     MetadataTypeFusionRemapAlignment,
+    MetadataTypeBool,
     MetadataTypeBool,
     MetadataTypeUint32,
     MetadataTypeFusionConvention,
@@ -144,6 +147,7 @@ static const size_t sizes[] = {
     sizeof (((Ximu3SettingsValues*) 0)->accelerometerLowPassFilter),
     sizeof (((Ximu3SettingsValues*) 0)->axisRemap),
     sizeof (((Ximu3SettingsValues*) 0)->biasCorrection),
+    sizeof (((Ximu3SettingsValues*) 0)->ahrsEnabled),
     sizeof (((Ximu3SettingsValues*) 0)->ahrsUpdateRateDivisor),
     sizeof (((Ximu3SettingsValues*) 0)->axesConvention),
     sizeof (((Ximu3SettingsValues*) 0)->ahrsGain),
@@ -183,6 +187,7 @@ static const void* const defaults[] = {
     (void*) (&(IcmLowPassFilter) {IcmLowPassFilterBypass}),
     (void*) (&(FusionRemapAlignment) {FusionRemapAlignmentPXPYPZ}),
     (void*) (&(bool) {false}),
+    (void*) (&(bool) {true}),
     (void*) (&(uint32_t) {1}),
     (void*) (&(FusionConvention) {FusionConventionNwu}),
     (void*) (&(float) {0.5f}),
@@ -234,6 +239,7 @@ static const bool preserveds[] = {
     false,
     false,
     false,
+    false,
 };
 
 static const bool readOnlys[] = {
@@ -251,6 +257,7 @@ static const bool readOnlys[] = {
     true,
     true,
     true,
+    false,
     false,
     false,
     false,
@@ -325,6 +332,8 @@ static void* GetValue(Ximu3Settings * const settings, const Ximu3SettingsIndex i
             return &settings->values.axisRemap;
         case Ximu3SettingsIndexBiasCorrection:
             return &settings->values.biasCorrection;
+        case Ximu3SettingsIndexAhrsEnabled:
+            return &settings->values.ahrsEnabled;
         case Ximu3SettingsIndexAhrsUpdateRateDivisor:
             return &settings->values.ahrsUpdateRateDivisor;
         case Ximu3SettingsIndexAxesConvention:

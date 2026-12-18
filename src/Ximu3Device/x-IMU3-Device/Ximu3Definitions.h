@@ -11,7 +11,7 @@
 
 #define XIMU3_MAX_KEY_LENGTH (32)
 
-#define XIMU3_NUMBER_OF_SETTINGS (36)
+#define XIMU3_NUMBER_OF_SETTINGS (37)
 
 #define XIMU3_TERMINATION '\n'
 
@@ -51,6 +51,7 @@ typedef struct {
     IcmLowPassFilter accelerometerLowPassFilter;
     FusionRemapAlignment axisRemap;
     bool biasCorrection;
+    bool ahrsEnabled;
     uint32_t ahrsUpdateRateDivisor;
     FusionConvention axesConvention;
     float ahrsGain;
@@ -90,6 +91,7 @@ typedef enum {
     Ximu3SettingsIndexAccelerometerLowPassFilter,
     Ximu3SettingsIndexAxisRemap,
     Ximu3SettingsIndexBiasCorrection,
+    Ximu3SettingsIndexAhrsEnabled,
     Ximu3SettingsIndexAhrsUpdateRateDivisor,
     Ximu3SettingsIndexAxesConvention,
     Ximu3SettingsIndexAhrsGain,

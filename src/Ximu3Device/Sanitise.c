@@ -34,6 +34,9 @@ void Sanitise(const Ximu3SettingsIndex index, void* const context) {
         case Ximu3SettingsIndexBaudRate:
             ClampUint32(context_->settings, index, settingsValues->baudRate, 400, 25000000);
             break;
+        case Ximu3SettingsIndexAhrsUpdateRateDivisor:
+            ClampUint32(context_->settings, index, settingsValues->ahrsUpdateRateDivisor, 1, UINT32_MAX);
+            break;
         case Ximu3SettingsIndexAhrsGain:
             ClampFloat(context_->settings, index, settingsValues->ahrsGain, 0.0f, FLT_MAX);
             break;

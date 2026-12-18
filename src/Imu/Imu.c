@@ -127,7 +127,7 @@ void ImuTasks(Imu * const imu) {
         SendTemperature(imu->send, &temperatureData);
 
         // Do nothing else if AHRS disabled
-        if (imu->settings.ahrsUpdateRateDivisor == 0) {
+        if (imu->settings.ahrsEnabled == false) {
             continue;
         }
 
@@ -180,6 +180,7 @@ void ImuSetSettings(Imu * const imu, const ImuSettings * const settings) {
     // Restart AHRS algorithm if certain settings changed
     if ((imu->settings.axisRemap != settings->axisRemap) ||
         (imu->settings.axesConvention != settings->axesConvention) ||
+        (imu->settings.ahrsEnabled != settings->ahrsEnabled) ||
         (imu->settings.ahrsUpdateRateDivisor != settings->ahrsUpdateRateDivisor)) {
         FusionAhrsRestart(&imu->ahrs);
         if (settings->ahrsGain == 0.0f) {
@@ -191,21 +192,19 @@ void ImuSetSettings(Imu * const imu, const ImuSettings * const settings) {
     imu->settings = *settings;
 
     // Configure AHRS algorithm
-    if (imu->settings.ahrsUpdateRateDivisor > 0) {
-        const FusionAhrsSettings ahrsSettings = {
-            .sampleRate = imu->settings.sampleRate / (float) imu->settings.ahrsUpdateRateDivisor,
-            .convention = imu->settings.axesConvention,
-            .headingMode = FusionAhrsHeadingModeRelative,
-            .gain = imu->settings.ahrsGain,
-            .gyroscopeRange = imu->settings.overrangeRecovery ? 4000.0f : 0.0f,
-            .accelerationRejection = imu->settings.accelerationRejection ? 10.0f : 0.0f,
-            .magneticRejection = 0.0f,
-            .rejectionTimeout = fusionAhrsDefaultSettings.rejectionTimeout,
-            .anchorCutoff = fusionAhrsDefaultSettings.anchorCutoff,
-            .anchorDuration = fusionAhrsDefaultSettings.anchorDuration,
-        };
-        FusionAhrsSetSettings(&imu->ahrs, &ahrsSettings);
-    }
+    const FusionAhrsSettings ahrsSettings = {
+        .sampleRate = imu->settings.sampleRate / (float) imu->settings.ahrsUpdateRateDivisor,
+        .convention = imu->settings.axesConvention,
+        .headingMode = FusionAhrsHeadingModeRelative,
+        .gain = imu->settings.ahrsGain,
+        .gyroscopeRange = imu->settings.overrangeRecovery ? 4000.0f : 0.0f,
+        .accelerationRejection = imu->settings.accelerationRejection ? 10.0f : 0.0f,
+        .magneticRejection = 0.0f,
+        .rejectionTimeout = fusionAhrsDefaultSettings.rejectionTimeout,
+        .anchorCutoff = fusionAhrsDefaultSettings.anchorCutoff,
+        .anchorDuration = fusionAhrsDefaultSettings.anchorDuration,
+    };
+    FusionAhrsSetSettings(&imu->ahrs, &ahrsSettings);
 
     // Configure bias algorithm
     const FusionBiasSettings biasSettings = {
