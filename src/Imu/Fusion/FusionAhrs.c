@@ -433,7 +433,13 @@ static FUSION_INLINE FusionVector HalfHeadingFeedback(FusionAhrs *const ahrs, co
         return FUSION_VECTOR_ZERO;
     }
 
-    ahrs->halfMagnetometerResidual = Residual(FusionVectorNormalise(FusionVectorCross(halfGravity, magnetometer)), HalfWest(ahrs));
+    const FusionVector west = FusionVectorCross(halfGravity, magnetometer);
+
+    if (FusionVectorIsZero(west)) {
+        return FUSION_VECTOR_ZERO;
+    }
+
+    ahrs->halfMagnetometerResidual = Residual(FusionVectorNormalise(west), HalfWest(ahrs));
 
     if (ahrs->magneticRejectionEnabled == false) {
         ahrs->magnetometerIgnored = false;
