@@ -84,10 +84,10 @@ void DMA1_Handler (void);
 void DMA3_Handler (void);
 void DMA5_Handler (void);
 void DMA7_Handler (void);
-void SPI2_RX_Handler (void);
+void SPI2_TX_Handler (void);
 void UART3_RX_Handler (void);
 void UART3_TX_Handler (void);
-void SPI5_RX_Handler (void);
+void SPI5_TX_Handler (void);
 
 
 // *****************************************************************************
@@ -175,9 +175,9 @@ void __attribute__((used)) __ISR(_DMA7_VECTOR, ipl1SRS) DMA7_Handler (void)
     Dma7InterruptHandler();
 }
 
-void __attribute__((used)) __ISR(_SPI2_RX_VECTOR, ipl1SRS) SPI2_RX_Handler (void)
+void __attribute__((used)) __ISR(_SPI2_TX_VECTOR, ipl1SRS) SPI2_TX_Handler (void)
 {
-    Spi2RxInterruptHandler();
+    Spi2TxInterruptHandler();
 }
 
 void __attribute__((used)) __ISR(_UART3_RX_VECTOR, ipl1SRS) UART3_RX_Handler (void)
@@ -190,9 +190,9 @@ void __attribute__((used)) __ISR(_UART3_TX_VECTOR, ipl1SRS) UART3_TX_Handler (vo
     Uart3TxInterruptHandler();
 }
 
-void __attribute__((used)) __ISR(_SPI5_RX_VECTOR, ipl1SRS) SPI5_RX_Handler (void)
+void __attribute__((used)) __ISR(_SPI5_TX_VECTOR, ipl1SRS) SPI5_TX_Handler (void)
 {
-    Spi5RxInterruptHandler();
+    Spi5TxInterruptHandler();
 }
 
 

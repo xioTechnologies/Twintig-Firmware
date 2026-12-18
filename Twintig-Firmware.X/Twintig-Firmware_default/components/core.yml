@@ -4844,10 +4844,11 @@ data:
     EVIC_143_ENABLE:
       attributes:
         id: EVIC_143_ENABLE
+        label: Enable SPI2 Receive Done Interrupt
       children:
       - children:
         - attributes:
-            value: 'true'
+            value: 'false'
           type: User
         type: Values
       type: Boolean
@@ -4905,10 +4906,11 @@ data:
     EVIC_177_ENABLE:
       attributes:
         id: EVIC_177_ENABLE
+        label: Enable SPI5 Receive Done Interrupt
       children:
       - children:
         - attributes:
-            value: 'true'
+            value: 'false'
           type: User
         type: Values
       type: Boolean
@@ -5596,11 +5598,12 @@ data:
     SPI2_RX_INTERRUPT_ENABLE_UPDATE:
       attributes:
         id: SPI2_RX_INTERRUPT_ENABLE_UPDATE
+        label: SPI2_RX_INTERRUPT_ENABLE_UPDATE
       children:
       - children:
         - attributes:
             id: core
-            value: 'false'
+            value: 'true'
           type: Dynamic
         type: Values
       type: Boolean
@@ -5640,11 +5643,12 @@ data:
     SPI5_RX_INTERRUPT_ENABLE_UPDATE:
       attributes:
         id: SPI5_RX_INTERRUPT_ENABLE_UPDATE
+        label: SPI5_RX_INTERRUPT_ENABLE_UPDATE
       children:
       - children:
         - attributes:
             id: core
-            value: 'false'
+            value: 'true'
           type: Dynamic
         type: Values
       type: Boolean
@@ -7657,6 +7661,52 @@ data:
       attributes:
         id: SYS_PORT_J_CN_STYLE
         label: Use Edge Type Interrupt On PORT J
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
+    SPI2_TX_INTERRUPT_ENABLE_UPDATE:
+      attributes:
+        id: SPI2_TX_INTERRUPT_ENABLE_UPDATE
+        label: SPI2_TX_INTERRUPT_ENABLE_UPDATE
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: 'false'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    EVIC_144_ENABLE:
+      attributes:
+        id: EVIC_144_ENABLE
+        label: Enable SPI2 Transmit Done Interrupt
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
+    SPI5_TX_INTERRUPT_ENABLE_UPDATE:
+      attributes:
+        id: SPI5_TX_INTERRUPT_ENABLE_UPDATE
+        label: SPI5_TX_INTERRUPT_ENABLE_UPDATE
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: 'false'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    EVIC_178_ENABLE:
+      attributes:
+        id: EVIC_178_ENABLE
+        label: Enable SPI5 Transmit Done Interrupt
       children:
       - children:
         - attributes:

@@ -73,10 +73,10 @@ void Dma1InterruptHandler(void);
 void Dma3InterruptHandler(void);
 void Dma5InterruptHandler(void);
 void Dma7InterruptHandler(void);
-void Spi2RxInterruptHandler(void);
+void Spi2TxInterruptHandler(void);
 void Uart3RxInterruptHandler(void);
 void Uart3TxInterruptHandler(void);
-void Spi5RxInterruptHandler(void);
+void Spi5TxInterruptHandler(void);
 
 
 #endif // INTERRUPTS_H
