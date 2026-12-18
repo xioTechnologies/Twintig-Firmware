@@ -11,7 +11,7 @@
 
 #define XIMU3_MAX_KEY_LENGTH (32)
 
-#define XIMU3_NUMBER_OF_SETTINGS (35)
+#define XIMU3_NUMBER_OF_SETTINGS (36)
 
 #define XIMU3_TERMINATION '\n'
 
@@ -45,6 +45,7 @@ typedef struct {
     bool serialEnabled;
     uint32_t baudRate;
     bool rtsCts;
+    bool imuEnabled;
     IcmSampleRate sampleRate;
     IcmLowPassFilter gyroscopeLowPassFilter;
     IcmLowPassFilter accelerometerLowPassFilter;
@@ -83,6 +84,7 @@ typedef enum {
     Ximu3SettingsIndexSerialEnabled,
     Ximu3SettingsIndexBaudRate,
     Ximu3SettingsIndexRtsCts,
+    Ximu3SettingsIndexImuEnabled,
     Ximu3SettingsIndexSampleRate,
     Ximu3SettingsIndexGyroscopeLowPassFilter,
     Ximu3SettingsIndexAccelerometerLowPassFilter,

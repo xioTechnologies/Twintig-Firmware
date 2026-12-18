@@ -58,6 +58,9 @@ Ximu3Result Ximu3SettingsIndexFrom(Ximu3SettingsIndex * const index, const int i
         case Ximu3SettingsIndexRtsCts:
             *index = Ximu3SettingsIndexRtsCts;
             break;
+        case Ximu3SettingsIndexImuEnabled:
+            *index = Ximu3SettingsIndexImuEnabled;
+            break;
         case Ximu3SettingsIndexSampleRate:
             *index = Ximu3SettingsIndexSampleRate;
             break;

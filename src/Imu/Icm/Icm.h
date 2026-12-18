@@ -11,6 +11,7 @@
 // Includes
 
 #include "Spi/Spi.h"
+#include <stdbool.h>
 #include <stdint.h>
 
 //------------------------------------------------------------------------------
@@ -49,6 +50,7 @@ typedef enum {
  * @brief Settings.
  */
 typedef struct {
+    bool enabled;
     IcmSampleRate sampleRate;
     IcmLowPassFilter gyroscopeLowPassFilter;
     IcmLowPassFilter accelerometerLowPassFilter;
@@ -81,6 +83,7 @@ typedef struct {
  */
 typedef enum {
     IcmTestResultPassed,
+    IcmTestResultDisabled,
     IcmTestResultInvalidId,
     IcmTestResultInterruptFailed,
 } IcmTestResult;

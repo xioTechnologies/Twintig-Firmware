@@ -21,7 +21,8 @@
             <Setting key="device_name" name="Device Name" type="string"/>
         </Group>
         <Group name="IMU">
-            <Setting key="sample_rate" name="Sample Rate" type="enum">
+            <Setting key="imu_enabled" name="Enabled" type="bool"/>
+            <Setting key="sample_rate" name="Sample Rate" type="enum" dependsOnKey="imu_enabled" dependsOnValues="true">
                 <Enum name="12 Hz" value="12"/>
                 <Enum name="25 Hz" value="25"/>
                 <Enum name="50 Hz" value="50"/>
@@ -33,7 +34,7 @@
                 <Enum name="3200 Hz" value="3200"/>
                 <Enum name="6400 Hz" value="6400"/>
             </Setting>
-            <Group name="Low-Pass Filters">
+            <Group name="Low-Pass Filters" dependsOnKey="imu_enabled" dependsOnValues="true">
                 <Setting key="gyroscope_low_pass_filter" name="Gyroscope" type="enum">
                     <Enum name="Bypass" value="0"/>
                     <Enum name="Sample Rate / 4" value="4"/>
@@ -53,7 +54,7 @@
                     <Enum name="Sample Rate / 128" value="128"/>
                 </Setting>
             </Group>
-            <Setting key="axis_remap" name="Axis Remap" type="enum">
+            <Setting key="axis_remap" name="Axis Remap" type="enum" dependsOnKey="imu_enabled" dependsOnValues="true">
                 <Enum name="Disabled" value="0"/>
                 <Enum name="+X+Z-Y" value="1"/>
                 <Enum name="+X-Z+Y" value="2"/>
@@ -79,8 +80,8 @@
                 <Enum name="-X-Z-Y" value="22"/>
                 <Enum name="-X-Y+Z" value="23"/>
             </Setting>
-            <Setting key="bias_correction" name="Bias Correction" type="bool"/>
-            <Group name="AHRS">
+            <Setting key="bias_correction" name="Bias Correction" type="bool" dependsOnKey="imu_enabled" dependsOnValues="true"/>
+            <Group name="AHRS" dependsOnKey="imu_enabled" dependsOnValues="true">
                 <Setting key="ahrs_update_rate_divisor" name="Update Rate Divisor" type="number"/>
                 <Setting key="axes_convention" name="Axes Convention" type="enum">
                     <Enum name="North, West, Up (NWU)" value="0"/>

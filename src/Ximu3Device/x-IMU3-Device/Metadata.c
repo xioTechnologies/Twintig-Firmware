@@ -21,6 +21,7 @@ static const char* const names[] = {
     "Serial Enabled",
     "Baud Rate",
     "RTS/CTS",
+    "IMU Enabled",
     "Sample Rate",
     "Gyroscope Low-Pass Filter",
     "Accelerometer Low-Pass Filter",
@@ -59,6 +60,7 @@ static const char* const keys[] = {
     "serial_enabled",
     "baud_rate",
     "rts_cts",
+    "imu_enabled",
     "sample_rate",
     "gyroscope_low_pass_filter",
     "accelerometer_low_pass_filter",
@@ -96,6 +98,7 @@ static const MetadataType types[] = {
     MetadataTypeString,
     MetadataTypeBool,
     MetadataTypeUint32,
+    MetadataTypeBool,
     MetadataTypeBool,
     MetadataTypeIcmSampleRate,
     MetadataTypeIcmLowPassFilter,
@@ -135,6 +138,7 @@ static const size_t sizes[] = {
     sizeof (((Ximu3SettingsValues*) 0)->serialEnabled),
     sizeof (((Ximu3SettingsValues*) 0)->baudRate),
     sizeof (((Ximu3SettingsValues*) 0)->rtsCts),
+    sizeof (((Ximu3SettingsValues*) 0)->imuEnabled),
     sizeof (((Ximu3SettingsValues*) 0)->sampleRate),
     sizeof (((Ximu3SettingsValues*) 0)->gyroscopeLowPassFilter),
     sizeof (((Ximu3SettingsValues*) 0)->accelerometerLowPassFilter),
@@ -173,6 +177,7 @@ static const void* const defaults[] = {
     (void*) (&(bool) {true}),
     (void*) (&(uint32_t) {115200}),
     (void*) (&(bool) {false}),
+    (void*) (&(bool) {true}),
     (void*) (&(IcmSampleRate) {IcmSampleRate100Hz}),
     (void*) (&(IcmLowPassFilter) {IcmLowPassFilterBypass}),
     (void*) (&(IcmLowPassFilter) {IcmLowPassFilterBypass}),
@@ -228,6 +233,7 @@ static const bool preserveds[] = {
     false,
     false,
     false,
+    false,
 };
 
 static const bool readOnlys[] = {
@@ -245,6 +251,7 @@ static const bool readOnlys[] = {
     true,
     true,
     true,
+    false,
     false,
     false,
     false,
@@ -306,6 +313,8 @@ static void* GetValue(Ximu3Settings * const settings, const Ximu3SettingsIndex i
             return &settings->values.baudRate;
         case Ximu3SettingsIndexRtsCts:
             return &settings->values.rtsCts;
+        case Ximu3SettingsIndexImuEnabled:
+            return &settings->values.imuEnabled;
         case Ximu3SettingsIndexSampleRate:
             return &settings->values.sampleRate;
         case Ximu3SettingsIndexGyroscopeLowPassFilter:

@@ -112,6 +112,11 @@
             "default": "{false}"
         },
         {
+            "name": "IMU Enabled",
+            "declaration": "bool name",
+            "default": "{true}"
+        },
+        {
             "name": "Sample Rate",
             "declaration": "IcmSampleRate name",
             "default": "{IcmSampleRate100Hz}"

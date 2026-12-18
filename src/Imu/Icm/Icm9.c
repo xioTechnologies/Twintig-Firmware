@@ -68,6 +68,7 @@ const Icm icm9 = {
 };
 
 static SpiBusClient* spiBusClient;
+static bool disabled;
 static uint8_t deviceId;
 static volatile __attribute__((coherent)) SpiPacket spiPacket;
 static volatile uint64_t ticks;
@@ -92,14 +93,20 @@ void Icm9Initialise(const IcmSettings * const settings) {
     // Ensure default states
     Icm9Deinitialise();
 
-    // Read device ID
-    deviceId = ReadRegister(ICM_WHO_AM_I_ADDRESS);
-
     // Soft reset
     IcmRegMisc2Register icmRegMisc2Register = {.value = ICM_REG_MISC2_RESET_VALUE};
     icmRegMisc2Register.softRst = 1;
     WriteRegister(ICM_REG_MISC2_ADDRESS, icmRegMisc2Register.value);
     TimerDelayMilliseconds(1);
+
+    // Do nothing else if disabled
+    disabled = settings->enabled == false;
+    if (disabled) {
+        return;
+    }
+
+    // Read device ID
+    deviceId = ReadRegister(ICM_WHO_AM_I_ADDRESS);
 
     // Configure interrupt source
     IcmInt1Config0Register icmInt1Config0Register = {.value = ICM_INT1_CONFIG0_RESET_VALUE};
@@ -313,6 +320,11 @@ uint32_t Icm9BufferOverflow(void) {
  * @return Test result.
  */
 IcmTestResult Icm9Test(void) {
+
+    // Check disabled
+    if (disabled) {
+        return IcmTestResultDisabled;
+    }
 
     // Check device ID
     if (deviceId != ICM_WHO_AM_I_RESET_VALUE) {

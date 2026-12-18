@@ -97,7 +97,8 @@ static void ApplyIcm(const Context * const context) {
     }
 
     // Do nothing if settings unchanged
-    if ((Ximu3SettingsApplyPending(context->settings, Ximu3SettingsIndexSampleRate)
+    if ((Ximu3SettingsApplyPending(context->settings, Ximu3SettingsIndexImuEnabled)
+        || Ximu3SettingsApplyPending(context->settings, Ximu3SettingsIndexSampleRate)
         || Ximu3SettingsApplyPending(context->settings, Ximu3SettingsIndexGyroscopeLowPassFilter)
         || Ximu3SettingsApplyPending(context->settings, Ximu3SettingsIndexAccelerometerLowPassFilter)) == false) {
         return;
@@ -106,6 +107,7 @@ static void ApplyIcm(const Context * const context) {
     // Apply settings
     const Ximu3SettingsValues * const settingsValues = Ximu3SettingsGet(context->settings);
     const IcmSettings icmSettings = {
+        .enabled = settingsValues->imuEnabled,
         .sampleRate = settingsValues->sampleRate,
         .gyroscopeLowPassFilter = settingsValues->gyroscopeLowPassFilter,
         .accelerometerLowPassFilter = settingsValues->accelerometerLowPassFilter,
