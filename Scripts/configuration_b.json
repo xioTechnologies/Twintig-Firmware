@@ -1,0 +1,46 @@
+{
+    "description": [
+        "All at 3200 Hz. IV and V disabled. AHRS disabled."
+    ],
+    "script": [
+        {
+            "names": [
+                "*"
+            ],
+            "commands": [
+                "{\"colour\":null}",
+                "{\"default\":null}"
+            ]
+        },
+        {
+            "names": [
+                "*"
+            ],
+            "commands": [
+                "{\"colour\":\"#000F0F\"}",
+                "{\"sample_rate\":3200}",
+                "{\"ahrs_enabled\":false}"
+            ]
+        },
+        {
+            "names": [
+                "IV *",
+                "V *"
+            ],
+            "commands": [
+                "{\"colour\":\"#0F000F\"}",
+                "{\"imu_enabled\":false}"
+            ]
+        },
+        {
+            "names": [
+                "*"
+            ],
+            "commands": [
+                "{\"colour\":null}",
+                "{\"apply\":null}",
+                "{\"save\":null}"
+            ]
+        }
+    ]
+}

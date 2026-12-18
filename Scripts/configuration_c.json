@@ -1,0 +1,48 @@
+{
+    "description": [
+        "All at 1600 Hz except I, II, III Distal at 6400 Hz. AHRS disabled."
+    ],
+    "script": [
+        {
+            "names": [
+                "*"
+            ],
+            "commands": [
+                "{\"colour\":null}",
+                "{\"default\":null}"
+            ]
+        },
+        {
+            "names": [
+                "*"
+            ],
+            "commands": [
+                "{\"colour\":\"#000F0F\"}",
+                "{\"sample_rate\":1600}",
+                "{\"ahrs_enabled\":false}"
+            ]
+        },
+        {
+            "names": [
+                "I Distal IMU",
+                "II Distal IMU",
+                "III Distal IMU"
+            ],
+            "commands": [
+                "{\"colour\":\"#0F000F\"}",
+                "{\"sample_rate\":6400}",
+                "{\"ahrs_enabled\":false}"
+            ]
+        },
+        {
+            "names": [
+                "*"
+            ],
+            "commands": [
+                "{\"colour\":null}",
+                "{\"apply\":null}",
+                "{\"save\":null}"
+            ]
+        }
+    ]
+}

@@ -22,7 +22,7 @@ try:
 
             ximu3.helpers.send_command(connection, "factory")
             ximu3.helpers.send_command(connection, "serial_number", f"{(unix_timestamp + ch_index):08X}-{imu_index + 1}")
-            ximu3.helpers.send_command(connection, "hardware_version", "v1.0.4")  # edit this value as required
+            ximu3.helpers.send_command(connection, "hardware_version", "v1.0.7")  # edit to match actual hardware version
             ximu3.helpers.send_command(connection, "save")
             ximu3.helpers.send_command(connection, "blink")
 
