@@ -26,6 +26,8 @@
  */
 #define QUOTIENT_SIZE (EEPROM_SIZE / 4)
 
+_Static_assert(sizeof (Ximu3SettingsValues) <= QUOTIENT_SIZE, "Ximu3SettingsValues must fit within QUOTIENT_SIZE");
+
 //------------------------------------------------------------------------------
 // Variables
 

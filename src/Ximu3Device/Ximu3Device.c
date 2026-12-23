@@ -172,8 +172,9 @@ static void InitialiseEpilogue(void* const context) {
 
     // Load all defaults if NVM blank
     Context * const context_ = context;
-    const char* const serialNumber = Ximu3SettingsGet(context_->settings)->serialNumber;
-    if (strspn(serialNumber, "?") == strlen(serialNumber)) { // 0xFF will be replaced with '?' when read as a string
+    const char* const calibrationDate = Ximu3SettingsGet(context_->settings)->calibrationDate;
+    const size_t calibrationDateSize = sizeof (Ximu3SettingsGet(context_->settings)->calibrationDate);
+    if (strspn(calibrationDate, "?") == (calibrationDateSize - 1)) { // 0xFF will be replaced with '?' when read as a string
         Ximu3SettingsLoadDefaults(context_->settings, true);
         context_->nvmBlank = true;
         return;
