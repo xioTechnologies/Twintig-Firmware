@@ -16,7 +16,7 @@
 #define XIMU3_SIZE_VALUE                        (512)
 #define XIMU3_SIZE_MUX_HEADER                   (2)
 
-#define XIMU3_SIZE_CHAR_ARRAY                   (255)
+#define XIMU3_SIZE_CHAR_ARRAY                   (256)
 
 #define XIMU3_SIZE_BYTE_STUFFING(n)             (2 * (n)) // worst case after byte stuffing
 
